@@ -1,26 +1,381 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* =============================================================================
+   NgeKos — design tokens
+   -----------------------------------------------------------------------------
+   Material 3 light scheme. Tokens are pulled from DESIGN.md and exposed both
+   as CSS variables (for inline-style usage in chart components) and as
+   Tailwind theme colors (for class-based usage).
+   ========================================================================== */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-inter), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Material 3 light scheme */
+  --color-primary: #3525cd;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #e2dfff;
+  --color-on-primary-container: #001a41;
+  --color-secondary: #006c49;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #6cf8bb;
+  --color-on-secondary-container: #002113;
+  --color-tertiary: #885500;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #ffddb8;
+  --color-on-tertiary-container: #2a1700;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --color-background: #f7f9fb;
+  --color-on-background: #191c1e;
+  --color-surface: #f7f9fb;
+  --color-on-surface: #191c1e;
+  --color-surface-dim: #d8dadc;
+  --color-surface-bright: #f7f9fb;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f2f4f6;
+  --color-surface-container: #eceef0;
+  --color-surface-container-high: #e6e8ea;
+  --color-surface-container-highest: #e0e3e5;
+  --color-surface-variant: #e0e3e5;
+  --color-on-surface-variant: #464555;
+
+  --color-outline: #777587;
+  --color-outline-variant: #c7c4d8;
+  --color-surface-tint: #4d44e3;
+  --color-inverse-surface: #2d3133;
+  --color-inverse-on-surface: #eff1f3;
+  --color-inverse-primary: #c3c0ff;
+
+  /* Spacing tokens (Material 3 baseline) */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-gutter: 24px;
+  --spacing-margin-mobile: 16px;
+  --spacing-container-max: 1280px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: var(--color-background);
+  --foreground: var(--color-on-background);
+}
+
+* {
+  border-color: var(--color-outline-variant);
+}
+
+html,
+body {
+  background: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* ---------- Material Symbols ---------- */
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Editorial headlines (still useful for big numbers) ---------- */
+h1,
+.display {
+  font-family: var(--font-sans);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  font-weight: 800;
+}
+h2,
+.headline {
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-weight: 700;
+}
+.mono,
+code,
+kbd,
+samp {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-feature-settings: "ss01";
+}
+
+/* ---------- Tonal card (used everywhere in DESIGN.md) ---------- */
+.tonal-card {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 1rem;
+  padding: var(--spacing-lg);
+  box-shadow:
+    0px 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0px 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- Status pill (used in tables) ---------- */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-outline-variant);
+}
+.status-chip[data-status="pending"] {
+  background: var(--color-tertiary-container);
+  color: var(--color-on-tertiary-container);
+  border-color: transparent;
+}
+.status-chip[data-status="verified"] {
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  border-color: transparent;
+}
+.status-chip[data-status="rejected"] {
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border-color: transparent;
+}
+.status-chip[data-status="open"] {
+  background: var(--color-surface-container-high);
+  color: var(--color-on-surface-variant);
+  border-color: transparent;
+}
+.status-chip[data-status="in_progress"] {
+  background: var(--color-tertiary-container);
+  color: var(--color-on-tertiary-container);
+  border-color: transparent;
+}
+.status-chip[data-status="resolved"] {
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  border-color: transparent;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  cursor: pointer;
+  transition: background 120ms ease, transform 80ms ease, box-shadow 120ms ease;
+}
+.btn:hover {
+  background: var(--color-surface-tint);
+  box-shadow: 0 4px 12px -2px rgba(53, 37, 205, 0.25);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.btn-outline {
+  background: transparent;
+  color: var(--color-on-surface);
+  border-color: var(--color-outline-variant);
+}
+.btn-outline:hover {
+  background: var(--color-surface-container-high);
+  box-shadow: none;
+}
+.btn-secondary {
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+.btn-secondary:hover {
+  background: #005236;
+  box-shadow: 0 4px 12px -2px rgba(0, 108, 73, 0.3);
+}
+.btn-error {
+  background: transparent;
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+.btn-error:hover {
+  background: var(--color-error-container);
+  box-shadow: none;
+}
+.btn-sm {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.75rem;
+}
+.btn-ghost {
+  background: transparent;
+  color: inherit;
+}
+.btn-ghost:hover {
+  background: var(--color-surface-container-high);
+  box-shadow: none;
+}
+
+/* ---------- Form inputs ---------- */
+.input,
+.textarea,
+.select {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+  color: var(--color-on-surface);
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  transition: border-color 120ms, box-shadow 120ms;
+}
+.input:focus,
+.textarea:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(53, 37, 205, 0.15);
+}
+.label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+  margin-bottom: 0.35rem;
+}
+
+/* ---------- Sidebar nav link ---------- */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  color: var(--color-on-surface-variant);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background 120ms, color 120ms, transform 120ms;
+}
+.nav-link:hover {
+  background: var(--color-surface-container-high);
+  color: var(--color-primary);
+}
+.nav-link[data-active="true"] {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  transform: translateX(4px);
+}
+
+/* ---------- Section heading helpers ---------- */
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.section-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+}
+
+/* ---------- Stat tile ---------- */
+.stat-tile {
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  transition: box-shadow 150ms;
+}
+.stat-tile:hover {
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- Tables ---------- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.data-table th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+  background: var(--color-surface-container-low);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+.data-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-outline-variant);
+  vertical-align: middle;
+}
+.data-table tr:hover td {
+  background: var(--color-surface-container-low);
+}
+
+/* ---------- Chat scrollbar (used in chat page) ---------- */
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-outline-variant);
+  border-radius: 10px;
+}
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-outline);
+}
+
+/* ---------- Selection ---------- */
+::selection {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
 }
